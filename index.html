@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1E3A5F">
+  <meta name="description" content="探索客語四縣腔拼音、文化詞彙與歌曲創作靈感。">
+  <title>客韻 AI 創作室｜客語拼音對照與歌曲靈感產生器</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav"><a class="brand" href="#top" aria-label="客韻 AI 創作室首頁"><span class="brand-mark">客</span> 客韻・創作室</a><a class="nav-link" href="#dictionary">詞彙資料庫 <span>↗</span></a></nav>
+    <div class="hero-content" id="top"><p class="eyebrow"><span></span> HAKKA SOUND LAB · 四縣腔</p><h1>讓客語，唱進<br><em>每一段旋律。</em></h1><p class="hero-copy">從一個詞、一種腔調開始，找回語言裡的風景。<br>探索客家詞彙，為下一首歌收集靈感。</p><a class="hero-cta" href="#dictionary">開始探索 <span>↓</span></a></div>
+    <div class="hero-seal" aria-hidden="true"><span>客</span><small>山・海・人情</small></div>
+    <div class="hero-note">客家話・四縣腔　｜　詞彙 × 音樂 × 靈感</div>
+  </header>
+  <main>
+    <section class="dictionary section" id="dictionary">
+      <div class="section-heading"><div><p class="eyebrow dark">01 — WORD COLLECTION</p><h2>客語常用詞彙<span>與多國語諧音對照庫</span></h2></div><p class="section-intro">收集日常裡的好話與好味道，<br>讓每個詞，都成為歌的起點。</p></div>
+      <div class="search-row"><label class="search-box"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="搜尋客語、拼音、諧音或詞意…" aria-label="搜尋詞彙"></label><span class="result-count" id="resultCount" aria-live="polite"></span></div>
+      <div class="filters" role="group" aria-label="詞彙分類篩選"><button class="filter active" data-category="全部">全部 <span>15</span></button><button class="filter" data-category="日常問候">日常問候</button><button class="filter" data-category="客家美食">客家美食</button><button class="filter" data-category="情感與風景">情感與風景</button></div>
+      <div class="word-grid" id="wordGrid" aria-live="polite"></div>
+      <p class="pronunciation-note">※ 英語、日語欄為近似發音提示，實際讀音請以四縣腔母語者為準。</p>
+    </section>
+    <section class="studio section" id="studio">
+      <div class="section-heading"><div><p class="eyebrow">02 — SONG STUDIO</p><h2>把靈感，<span>寫成一首歌。</span></h2></div><p class="section-intro">挑一個故事，選一種聲音，<br>讓客語成為旋律的主角。</p></div>
+      <div class="studio-grid">
+        <div class="controls-card"><div class="card-kicker">YOUR CREATIVE SEED <span>✳</span></div>
+          <label class="field-label" for="themeSelect">歌曲主題</label><select id="themeSelect"></select>
+          <label class="field-label" for="styleSelect">音樂曲風</label><select id="styleSelect"></select>
+          <label class="field-label" for="moodSelect">歌曲情緒</label><select id="moodSelect"></select>
+          <button class="random-button" id="randomButton" type="button">🎲 <span>隨機靈感抽卡</span> <b>↗</b></button>
+          <button class="generate-button" id="generateButton" type="button">產生創作靈感 <span>→</span></button>
+          <p class="offline-note">✳ 靈感由本機資料即時組合，無需連線或 API。</p>
+        </div>
+        <div class="output-card" id="outputCard" aria-live="polite">
+          <div class="empty-state" id="emptyState"><div class="empty-orbit">✳</div><p class="eyebrow dark">A SONG IS WAITING</p><h3>下一首歌，<br>會從哪裡開始？</h3><p>選擇你的創作種子，<br>我們一起把它變成旋律。</p><span class="empty-lines">─────　♪　─────</span></div>
+          <div class="results" id="results" hidden>
+            <div class="result-top"><span class="result-label">✳ YOUR SONG SEED</span><span class="seed-badge" id="seedBadge"></span></div>
+            <p class="song-caption">建議歌名</p><h3 class="song-title" id="songTitle"></h3>
+            <div class="lyric-heading"><span>歌詞靈感</span><span class="lyric-count">VERSE + CHORUS</span></div><pre class="lyrics" id="lyrics"></pre>
+            <div class="prompt-box"><div class="prompt-heading"><span>STYLE PROMPT</span><button class="copy-button" id="copyStyle" type="button">📋 一鍵複製</button></div><p id="stylePrompt"></p></div>
+            <button class="copy-lyrics" id="copyLyrics" type="button">📋 複製客語諧音歌詞</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="footer-inner"><a class="brand footer-brand" href="#top"><span class="brand-mark">客</span> 客韻・創作室</a><p>以客語文化為靈感的學習與創作示範工具。<br>拼音與諧音僅供學習參考，歡迎和母語者一起校對、共創。</p><span class="footer-credit">用語言，唱自己的故事。　✳</span></div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
